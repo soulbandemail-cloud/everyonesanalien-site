@@ -1,6 +1,6 @@
 'use client';
 import {CockpitActiveContext} from './CockpitActivity';
-import {SeasonalPumpkin} from './SeasonalPumpkin';
+import {SeasonalProp} from './SeasonalPumpkin';
 import {CoffeeBreak} from './CoffeeBreak';
 import type {CoffeePose} from '@/lib/ship/coffee';
 import {Telescope} from './Telescope';
@@ -214,7 +214,7 @@ export default function Ship({ hintReady=false,hintMobile=false,config, baseline
   <svg width={view.width} height={view.height} style={{position:'absolute',inset:0,zIndex:9,pointerEvents:'none'}} aria-label="Charlie’s handled records and sleeves">
    <RecordProps scene={gramophone} fixture={orientedFixtures(config.centre,config.radius).musicStation} config={config} view={view} layer="carried"/>
   </svg>
-  <Profiler id="seasonalpumpkin" onRender={profile}><SeasonalPumpkin config={config} view={view} active={reveal===1&&!arcadeOpen&&!telescopeOpen&&!busy}/></Profiler>
+  <Profiler id="seasonalprop" onRender={profile}><SeasonalProp config={config} view={view} active={reveal===1&&!arcadeOpen&&!telescopeOpen&&!busy}/></Profiler>
   <CoffeeBreak state={movement.state} config={config} view={view} pose={coffee}/>
   <WateringProps scene={watering.scene} config={config} view={view} position={movement.state.position}/>
   <ManifestationPort config={config} view={view} covered={reward.aperture===0} aperture={reward.aperture}/>

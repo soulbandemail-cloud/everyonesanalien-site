@@ -1,12 +1,16 @@
 import {useEffect,useId,useRef} from 'react';
 import {project,type DomeConfig,type Viewport} from '@/lib/ship/domeGeometry';
 import {platformY} from '@/lib/ship/roomGeometry';
-import {HALLOWEEN} from '@/lib/ship/seasonal';
+import {ChristmasTree} from './ChristmasTree';
+import {CHRISTMAS,HALLOWEEN} from '@/lib/ship/seasonal';
 import {useSeasonalDecoration} from './useSeasonalDecoration';
 import {PlantInteraction} from './PlantInteraction';
 
-export function SeasonalPumpkin({config,view,active}:{config:DomeConfig;view:Viewport;active:boolean}){
+export function SeasonalProp({config,view,active}:{config:DomeConfig;view:Viewport;active:boolean}){
  const {visible,lit,toggle}=useSeasonalDecoration(HALLOWEEN);
+ const tree=useSeasonalDecoration(CHRISTMAS);
+ const preview=process.env.NODE_ENV==='development'&&typeof window!=='undefined'&&new URLSearchParams(window.location.search).has('tree-preview');
+ if(tree.visible||preview)return <ChristmasTree config={config} view={view} active={active} lit={tree.lit} toggle={tree.toggle}/>;
  return visible?<Pumpkin config={config} view={view} active={active} lit={lit} toggle={toggle}/>:null;
 }
 function Pumpkin({config,view,active,lit,toggle}:{config:DomeConfig;view:Viewport;active:boolean;lit:boolean;toggle:()=>void}){
